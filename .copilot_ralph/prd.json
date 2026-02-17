@@ -11,6 +11,6 @@
     "title": "Block the websites",
     "description": "When the user visits a webpage that they added to the block list then the extension should block that and show a static message \"control your self\"",
     "plan": "1. Update entrypoints/content.ts matches to ['*://*/*'] to run on all websites\n2. In content script main():\n   - Import blockedSites from utils/storage.ts\n   - Get current page hostname/URL\n   - Check if current site matches any blocked site pattern\n   - If matched, replace document.body with 'control your self' message\n3. Use storage.watch() in content script to react to blocklist changes\n4. Style the blocked page message with centered text",
-    "isDone": false
+    "isDone": true
   }
 ]

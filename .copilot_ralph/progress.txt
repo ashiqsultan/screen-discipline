@@ -1,0 +1,11 @@
+
+---
+[2026-02-17T06:22:26.047Z]
+[0] UI to add websites to block
+Implemented UI to add/remove blocked websites with the following changes:
+1. Added 'storage' permission to wxt.config.ts manifest
+2. Created utils/storage.ts using WXT's built-in storage API with storage.defineItem for persistent blocked sites list
+3. Rewrote App.tsx with URL input field, validation (regex for valid domain patterns), add/remove functionality, and reactive storage sync
+4. Updated App.css with clean form styling for the popup interface
+
+URL validation uses regex `/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/[\w.-]*)*\/?$/i` to validate domain formats. URLs are normalized (protocol stripped, lowercase) before storage to prevent duplicates.
