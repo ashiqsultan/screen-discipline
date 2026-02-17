@@ -1,0 +1,86 @@
+/* DayPicker - Modern pill-based day selector */
+.day-picker {
+  margin-bottom: 16px;
+}
+
+.day-picker-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--trello-text-quiet);
+  margin-bottom: 8px;
+}
+
+.day-pills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-pill {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 2px solid var(--trello-border);
+  background-color: var(--trello-white);
+  color: var(--trello-text-quiet);
+  min-width: 40px;
+  text-align: center;
+}
+
+.day-pill:hover {
+  border-color: var(--trello-fg);
+  background-color: var(--trello-gray-hover);
+}
+
+.day-pill:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(55, 139, 169, 0.4);
+  border-color: var(--trello-fg);
+}
+
+.day-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(55, 139, 169, 0.4);
+  border-color: var(--trello-fg);
+}
+
+.day-pill-selected {
+  background-color: var(--trello-fg);
+  border-color: var(--trello-fg);
+  color: var(--trello-white);
+}
+
+.day-pill-selected:hover {
+  background-color: var(--trello-dark-blue);
+  border-color: var(--trello-dark-blue);
+}
+
+.day-picker-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.day-picker-action-btn {
+  font-size: 12px;
+  color: var(--trello-fg);
+  background: none;
+  padding: 4px 0;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+.day-picker-action-btn:hover {
+  text-decoration: underline;
+  color: var(--trello-dark-blue);
+}
+
+.day-picker-action-btn:focus {
+  outline: none;
+  text-decoration: underline;
+}

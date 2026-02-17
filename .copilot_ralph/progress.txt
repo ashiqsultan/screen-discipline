@@ -46,3 +46,21 @@ Successfully fixed the dark mode display issue where dropdown values were invisi
 [2026-02-17T07:52:04.879Z]
 [6] Make blocked sites editable
 Successfully implemented editable blocked sites with form toggle functionality. The form is now hidden by default and shows an "Add New Site" button at the top. When clicked, the form appears for adding a new site. Each blocked site in the list now has an edit button (pencil icon) alongside the existing remove button. When edit is clicked, the form opens in edit mode with all site details pre-populated (URL is disabled to prevent changing the site identifier). The form dynamically changes its title and button text based on whether it's in add or edit mode. Added a cancel button to close the form without saving changes. Form automatically resets and closes after successful add or update operations. New CSS styles added for the add-new-btn, form-actions section with flexbox layout for action buttons, cancel-btn with gray styling, site-actions container to hold both edit and remove buttons, and edit-btn with blue hover effect to distinguish from the red remove button.
+
+---
+[2026-02-17T12:51:31.119Z]
+[7] Make the app.tsx into different component
+Refactored App.tsx (383 lines) into smaller components using zustand for state management:
+
+1. **Created zustand store** (`store/useBlockedSitesStore.ts`) - Contains all state (blockedSites, form fields, UI toggles) and actions (add/edit/remove sites, save message, form handling). Also exports utility functions for formatting time/days display.
+
+2. **Created 3 components** with respective CSS files:
+   - `BlockedSiteForm.tsx/css` - URL input, time selectors, day picker, add/edit/cancel buttons
+   - `BlockedSitesList.tsx/css` - Accordion list with edit/remove actions per site
+   - `DisciplineMessageForm.tsx/css` - Accordion with textarea and save button
+
+3. **Simplified App.tsx** (48 lines) - Now only handles storage initialization/watchers and renders the 3 components
+
+4. **Kept App.css** for shared styles (CSS variables, typography, inputs, buttons) while component-specific styles moved to their own files
+
+No prop drilling - components access state via `useBlockedSitesStore()` hook.

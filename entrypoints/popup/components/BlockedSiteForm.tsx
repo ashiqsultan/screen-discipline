@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
-import { generateTimeOptions, DAYS_OF_WEEK } from '@/utils/storage';
-import { useBlockedSitesStore, getSelectedDaysText } from '../store/useBlockedSitesStore';
+import { generateTimeOptions } from '@/utils/storage';
+import { useBlockedSitesStore } from '../store/useBlockedSitesStore';
+import { DayPicker } from './DayPicker';
 import './BlockedSiteForm.css';
-
-const ALL_DAYS = DAYS_OF_WEEK.map(d => d.value);
 
 export function BlockedSiteForm() {
   const {
@@ -12,15 +11,10 @@ export function BlockedSiteForm() {
     inputUrl,
     startTime,
     endTime,
-    selectedDays,
-    showDaysDropdown,
     error,
     setInputUrl,
     setStartTime,
     setEndTime,
-    setSelectedDays,
-    toggleDay,
-    setShowDaysDropdown,
     handleAddNew,
     handleCancelEdit,
     handleAddOrUpdateSite,
@@ -88,37 +82,7 @@ export function BlockedSiteForm() {
           </select>
         </div>
       </div>
-      <div className="days-select-group">
-        <label>Block on days</label>
-        <div className="days-dropdown-container">
-          <button 
-            type="button"
-            className="days-dropdown-btn"
-            onClick={() => setShowDaysDropdown(!showDaysDropdown)}
-          >
-            {getSelectedDaysText(selectedDays)}
-            <span className="dropdown-arrow">{showDaysDropdown ? '▲' : '▼'}</span>
-          </button>
-          {showDaysDropdown && (
-            <div className="days-dropdown-menu">
-              {DAYS_OF_WEEK.map((day) => (
-                <label key={day.value} className="day-checkbox-item">
-                  <input
-                    type="checkbox"
-                    checked={selectedDays.includes(day.value)}
-                    onChange={() => toggleDay(day.value)}
-                  />
-                  <span>{day.label}</span>
-                </label>
-              ))}
-              <div className="days-dropdown-actions">
-                <button type="button" onClick={() => setSelectedDays(ALL_DAYS)}>All</button>
-                <button type="button" onClick={() => setSelectedDays([])}>None</button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      <DayPicker />
       <div className="form-actions">
         <button onClick={handleAddOrUpdateSite} className="add-btn">
           {editingUrl ? 'Update Site' : 'Add Site'}
