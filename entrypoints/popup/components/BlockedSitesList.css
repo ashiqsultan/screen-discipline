@@ -1,0 +1,106 @@
+/* BlockedSitesList styles */
+.blocked-sites-list {
+  background: var(--trello-white);
+  padding: 12px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+.blocked-sites-list h2 {
+  font-size: 1rem;
+  margin-bottom: 0;
+  color: var(--trello-text);
+}
+
+.blocked-sites-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.blocked-sites-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trello-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.blocked-sites-list li:last-child {
+  border-bottom: none;
+}
+
+.site-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--trello-text);
+}
+
+.site-time,
+.site-days {
+  font-size: 12px;
+  color: var(--trello-text-quiet);
+}
+
+.site-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.edit-btn,
+.remove-btn {
+  background: transparent;
+  color: var(--trello-text-quiet);
+  padding: 6px;
+  border-radius: 3px;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.edit-btn:hover {
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text);
+}
+
+.remove-btn:hover {
+  background-color: rgba(235, 90, 70, 0.1);
+  color: var(--trello-red);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--trello-text-quiet);
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+/* Accordion styles */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.accordion-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.accordion-content {
+  margin-top: 12px;
+}

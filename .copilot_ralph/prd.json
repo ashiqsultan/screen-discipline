@@ -26,5 +26,19 @@
     "description": "Right now, the list of blocked websites are shown at the bottom , And the blocked websites can be removed with the X button, but I also wanted to show edit button so that the blocked website opens in the form and user will be able to edit them. Make the necessary changes to the form to make it as a new or edit mode. My plan is that do not show the form at the opening of the plug-in rather show a button to open new form. For example, button name add new site only when that button is clicked you need to show the form and below that show the list of website websites, which is blocked and when the edit button is clicked, open the edit form.\u001b[C",
     "plan": "",
     "isDone": true
+  },
+  {
+    "id": 7,
+    "title": "Make the app.tsx into different component",
+    "description": "the @popup/app.tsx file is too large, I want to break it into smaller componenets, just move the compoenents and also move the styles respectively. I have installed zustand for state management, so you can use that for state management and dont do prop drilling.",
+    "plan": "1. Create components/ directory with BlockedSiteForm.tsx, BlockedSitesList.tsx, DisciplineMessageForm.tsx components\n2. Create store/ directory with useBlockedSitesStore.ts using zustand for blockedSites, showForm, editingUrl, form fields state\n3. Move form logic to BlockedSiteForm component, list logic to BlockedSitesList, message logic to DisciplineMessageForm\n4. Extract CSS to respective component files (BlockedSiteForm.css, BlockedSitesList.css, DisciplineMessageForm.css)\n5. Refactor App.tsx to orchestrate components and initialize store\n6. Use store hooks in components instead of props",
+    "isDone": true
+  },
+  {
+    "id": 8,
+    "title": "Uodate the day picker dropdown",
+    "description": "make it mmore mordern, Try to add pill like UI and make them to display in flex row with wrap, remember it should be accessible that is similar to checking and unchecking via spacebar we should be able to tab and space to select a day. Also , make every day as default selection.",
+    "plan": "1. Create DayPicker.tsx component in components/ with pill-based UI\n2. Replace checkbox dropdown with flex-wrap container of pill buttons\n3. Style pills with border-radius, toggle background/border colors on selection\n4. Make pills keyboard accessible with role='button', tabIndex, onKeyDown for Space/Enter\n5. Set selectedDays default to ALL_DAYS in store initialization\n6. Add visual indicators for selected state (filled background vs outline)\n7. Create DayPicker.css with pill styles matching Trello theme",
+    "isDone": false
   }
 ]

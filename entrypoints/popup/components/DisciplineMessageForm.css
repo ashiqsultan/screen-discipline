@@ -1,0 +1,38 @@
+/* DisciplineMessageForm styles */
+.discipline-message-form {
+  background: var(--trello-white);
+  padding: 12px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+.discipline-message-form .accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.discipline-message-form .accordion-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.discipline-message-form .accordion-content {
+  margin-top: 12px;
+}
+
+.save-btn {
+  background-color: var(--trello-fg);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  width: 100%;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background-color: var(--trello-dark-blue);
+}

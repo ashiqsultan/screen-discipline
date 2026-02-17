@@ -1,0 +1,166 @@
+/* BlockedSiteForm styles */
+.add-new-section,
+.add-site-form {
+  background: var(--trello-white);
+  padding: 12px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+.add-new-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text-quiet);
+  border-radius: var(--border-radius);
+  font-weight: 400;
+  text-align: left;
+}
+
+.add-new-btn:hover {
+  background-color: #DCDDE1;
+  color: var(--trello-text);
+}
+
+.add-btn {
+  background-color: var(--trello-green);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background-color: #519839;
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: var(--trello-text-quiet);
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+}
+
+.cancel-btn:hover {
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.input-error {
+  border-color: var(--trello-red) !important;
+}
+
+.error-message {
+  color: var(--trello-red);
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* Time & Day Selectors */
+.time-range-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.time-select {
+  flex: 1;
+}
+
+.time-select label,
+.days-select-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--trello-text-quiet);
+  margin-bottom: 4px;
+}
+
+.days-dropdown-container {
+  position: relative;
+}
+
+.days-dropdown-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--trello-border);
+  border-radius: var(--input-radius);
+  background: #FAFBFC;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--trello-text);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.days-dropdown-btn:hover {
+  background-color: var(--trello-gray-hover);
+}
+
+.days-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid var(--trello-border);
+  border-radius: var(--input-radius);
+  box-shadow: 0 8px 16px -4px rgba(9,30,66,0.25), 0 0 0 1px rgba(9,30,66,0.08);
+  z-index: 10;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+.day-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.day-checkbox-item:hover {
+  background-color: var(--trello-gray-hover);
+}
+
+.day-checkbox-item input {
+  margin: 0; 
+  cursor: pointer;
+}
+
+.day-checkbox-item span {
+  font-size: 14px;
+  color: var(--trello-text);
+}
+
+.days-dropdown-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--trello-border);
+}
+
+.days-dropdown-actions button {
+  font-size: 12px;
+  color: var(--trello-text-quiet);
+  background: none;
+  padding: 6px;
+  font-weight: 400;
+}
+
+.days-dropdown-actions button:hover {
+  text-decoration: underline;
+  color: var(--trello-text);
+}
