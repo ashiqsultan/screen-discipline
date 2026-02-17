@@ -6,7 +6,14 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 8px;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4a90d9;
+  text-align: center;
 }
 
 h1 {
@@ -142,6 +149,7 @@ h2 {
   font-size: 0.85rem;
   background: white;
   cursor: pointer;
+  color: #333;
 }
 
 .time-dropdown:focus {
@@ -259,6 +267,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: #333;
 }
 
 .days-dropdown-btn:focus {
@@ -298,7 +307,7 @@ h2 {
   background: #f5f5f5;
 }
 
-.day-checkbox-item input[type="checkbox"] {
+.day-checkbox-item input[type='checkbox'] {
   cursor: pointer;
 }
 
@@ -326,4 +335,9 @@ h2 {
 
 .days-dropdown-actions button:hover {
   background: #eee;
+}
+
+/* Ensure all select/option elements have dark text */
+select, option {
+  color: #333;
 }

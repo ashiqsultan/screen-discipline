@@ -19,5 +19,12 @@
     "description": "The user should be able to pick the days of the week in which their website should be blocked. Show a small drop-down to pick the day of the week Make this as multi select so that users can select multiple days",
     "plan": "",
     "isDone": true
+  },
+  {
+    "id": 5,
+    "title": "The input values are not displaying",
+    "description": "In the form to input the time and date, I am able to see the drop-down vent, clicked and able to pick the value and the value is getting saved But the problem is that I am not able to see the selected value in the field\tI think there is some error with the displaying them. I think there is some issue with dark mode. Remove dark mode completely",
+    "plan": "1. Identify root cause: style.css sets dark mode with white text globally, while App.css sets white backgrounds\n2. Add explicit color property to .time-dropdown selector in App.css (color: #333)\n3. Add color property to .days-dropdown-btn selector in App.css (color: #333)\n4. Optionally add 'select' and 'option' global selectors in App.css with color: #333 for consistency\n5. Test by opening extension popup and verifying selected values display correctly in dropdowns",
+    "isDone": true
   }
 ]

@@ -155,22 +155,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Screen Time Discipline</h1>
-
-      <div className="discipline-message-form">
-        <h2>Discipline Message</h2>
-        <p className="form-description">This message will be shown when visiting blocked sites</p>
-        <textarea
-          placeholder="Enter your discipline message..."
-          value={disciplineMessage}
-          onChange={(e) => setDisciplineMessage(e.target.value)}
-          rows={3}
-        />
-        <button onClick={handleSaveMessage} className="save-btn">
-          {messageSaved ? '✓ Saved' : 'Save Message'}
-        </button>
-      </div>
-      
+      <p className='brand-name'>Screen Time Discipline</p>
       <div className="add-site-form">
         <h2>Block a Website</h2>
         <div className="input-group">
@@ -251,6 +236,19 @@ function App() {
           Add Site
         </button>
         {error && <p className="error-message">{error}</p>}
+      </div>
+       <div className="discipline-message-form">
+        <h2>Discipline Message</h2>
+        <p className="form-description">This message will be shown when visiting blocked sites</p>
+        <textarea
+          placeholder="Enter your discipline message..."
+          value={disciplineMessage}
+          onChange={(e) => setDisciplineMessage(e.target.value)}
+          rows={3}
+        />
+        <button onClick={handleSaveMessage} className="save-btn">
+          {messageSaved ? '✓ Saved' : 'Save Message'}
+        </button>
       </div>
 
       <div className="blocked-sites-list">
