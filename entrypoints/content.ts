@@ -1,4 +1,4 @@
-import { blockedSitesStorage } from '@/utils/storage';
+import { blockedSitesStorage, disciplineMessageStorage } from '@/utils/storage';
 
 export default defineContentScript({
   matches: ['*://*/*'],
@@ -16,12 +16,22 @@ export default defineContentScript({
       });
       
       if (isBlocked) {
-        showBlockedMessage();
+        const message = await disciplineMessageStorage.getValue();
+        showBlockedMessage(message);
       }
     };
     
     // Show the blocked message
-    const showBlockedMessage = () => {
+    const showBlockedMessage = (disciplineMessage: string) => {
+      // Escape HTML to prevent XSS
+      const escapeHtml = (text: string) => {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      };
+      
+      const escapedMessage = escapeHtml(disciplineMessage);
+      
       document.documentElement.innerHTML = `
         <html>
           <head>
@@ -43,6 +53,7 @@ export default defineContentScript({
               .container {
                 text-align: center;
                 padding: 40px;
+                max-width: 600px;
               }
               h1 {
                 color: #e94560;
@@ -55,13 +66,15 @@ export default defineContentScript({
                 color: #eee;
                 font-size: 1.2rem;
                 opacity: 0.8;
+                line-height: 1.6;
+                white-space: pre-wrap;
               }
             </style>
           </head>
           <body>
             <div class="container">
               <h1>Control Your Self</h1>
-              <p>This site has been blocked to help you stay focused.</p>
+              <p>${escapedMessage}</p>
             </div>
           </body>
         </html>

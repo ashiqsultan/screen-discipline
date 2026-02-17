@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { blockedSitesStorage } from '@/utils/storage';
+import { blockedSitesStorage, disciplineMessageStorage } from '@/utils/storage';
 import './App.css';
 
 // URL validation regex - matches domain names with optional protocol
@@ -9,6 +9,8 @@ function App() {
   const [inputUrl, setInputUrl] = useState('');
   const [blockedSites, setBlockedSites] = useState<string[]>([]);
   const [error, setError] = useState('');
+  const [disciplineMessage, setDisciplineMessage] = useState('');
+  const [messageSaved, setMessageSaved] = useState(false);
 
   useEffect(() => {
     // Load blocked sites from storage on mount
@@ -16,12 +18,24 @@ function App() {
       setBlockedSites(sites);
     });
 
+    // Load discipline message from storage
+    disciplineMessageStorage.getValue().then((message) => {
+      setDisciplineMessage(message);
+    });
+
     // Watch for storage changes
-    const unwatch = blockedSitesStorage.watch((newSites) => {
+    const unwatchSites = blockedSitesStorage.watch((newSites) => {
       setBlockedSites(newSites);
     });
 
-    return () => unwatch();
+    const unwatchMessage = disciplineMessageStorage.watch((newMessage) => {
+      setDisciplineMessage(newMessage);
+    });
+
+    return () => {
+      unwatchSites();
+      unwatchMessage();
+    };
   }, []);
 
   const validateUrl = (url: string): boolean => {
@@ -74,9 +88,29 @@ function App() {
     }
   };
 
+  const handleSaveMessage = async () => {
+    await disciplineMessageStorage.setValue(disciplineMessage);
+    setMessageSaved(true);
+    setTimeout(() => setMessageSaved(false), 2000);
+  };
+
   return (
     <div className="container">
       <h1>Screen Time Discipline</h1>
+
+      <div className="discipline-message-form">
+        <h2>Discipline Message</h2>
+        <p className="form-description">This message will be shown when visiting blocked sites</p>
+        <textarea
+          placeholder="Enter your discipline message..."
+          value={disciplineMessage}
+          onChange={(e) => setDisciplineMessage(e.target.value)}
+          rows={3}
+        />
+        <button onClick={handleSaveMessage} className="save-btn">
+          {messageSaved ? '✓ Saved' : 'Save Message'}
+        </button>
+      </div>
       
       <div className="add-site-form">
         <h2>Block a Website</h2>
