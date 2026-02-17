@@ -36,3 +36,8 @@ Key decision: Time is stored internally in 24-hour format (HH:MM) for easy compa
 [2026-02-17T07:00:08.313Z]
 [4] Add days
 Added multi-select day-of-week picker for blocked websites. Updated the BlockedSite interface in storage.ts to include a blockedDays array (0=Sunday through 6=Saturday). Created a custom dropdown component with checkboxes for each day, plus "All" and "None" quick-select buttons. The dropdown displays intelligently - showing "Every day" when all selected, specific day names when 3 or fewer are selected, or "X days selected" otherwise. The blocked sites list now shows the selected days beneath the time range. Content script checks both day and time before blocking, with backward compatibility for previously saved sites (defaults to all days if blockedDays is undefined).
+
+---
+[2026-02-17T07:41:39.609Z]
+[5] The input values are not displaying
+Successfully fixed the dark mode display issue where dropdown values were invisible. Removed all dark mode styling from style.css (changed from dark background with white text to light mode only with dark text). Added explicit color: #333 property to .time-dropdown, .days-dropdown-btn, and all select/option elements in App.css. The extension now displays all dropdown values clearly with dark text on white backgrounds. Build completed successfully and changes verified in compiled CSS output.

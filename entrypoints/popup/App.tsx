@@ -18,6 +18,8 @@ function App() {
   const [endTime, setEndTime] = useState('21:00');
   const [selectedDays, setSelectedDays] = useState<number[]>(ALL_DAYS);
   const [showDaysDropdown, setShowDaysDropdown] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [editingUrl, setEditingUrl] = useState<string | null>(null);
 
   const timeOptions = useMemo(() => generateTimeOptions(), []);
 
@@ -98,7 +100,7 @@ function App() {
     );
   };
 
-  const handleAddSite = async () => {
+  const handleAddOrUpdateSite = async () => {
     const trimmedUrl = inputUrl.trim();
     
     if (!trimmedUrl) {
@@ -113,7 +115,13 @@ function App() {
 
     const normalizedUrl = normalizeUrl(trimmedUrl);
 
-    if (blockedSites.some(site => site.url === normalizedUrl)) {
+    // Check for duplicate only if not editing or if URL changed
+    if (!editingUrl && blockedSites.some(site => site.url === normalizedUrl)) {
+      setError('This site is already in the blocked list');
+      return;
+    }
+
+    if (editingUrl && normalizedUrl !== editingUrl && blockedSites.some(site => site.url === normalizedUrl)) {
       setError('This site is already in the blocked list');
       return;
     }
@@ -123,17 +131,55 @@ function App() {
       return;
     }
 
-    const newBlockedSite: BlockedSite = {
+    const blockedSite: BlockedSite = {
       url: normalizedUrl,
       startTime,
       endTime,
       blockedDays: selectedDays,
     };
 
-    const newBlockedSites = [...blockedSites, newBlockedSite];
+    let newBlockedSites: BlockedSite[];
+    if (editingUrl) {
+      // Update existing site
+      newBlockedSites = blockedSites.map(site => 
+        site.url === editingUrl ? blockedSite : site
+      );
+    } else {
+      // Add new site
+      newBlockedSites = [...blockedSites, blockedSite];
+    }
+
     await blockedSitesStorage.setValue(newBlockedSites);
+    resetForm();
+  };
+
+  const resetForm = () => {
     setInputUrl('');
+    setStartTime('09:00');
+    setEndTime('21:00');
+    setSelectedDays(ALL_DAYS);
     setError('');
+    setShowForm(false);
+    setEditingUrl(null);
+  };
+
+  const handleAddNew = () => {
+    resetForm();
+    setShowForm(true);
+  };
+
+  const handleEditSite = (site: BlockedSite) => {
+    setInputUrl(site.url);
+    setStartTime(site.startTime);
+    setEndTime(site.endTime);
+    setSelectedDays(site.blockedDays);
+    setEditingUrl(site.url);
+    setShowForm(true);
+    setError('');
+  };
+
+  const handleCancelEdit = () => {
+    resetForm();
   };
 
   const handleRemoveSite = async (siteToRemove: string) => {
@@ -143,7 +189,7 @@ function App() {
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      handleAddSite();
+      handleAddOrUpdateSite();
     }
   };
 
@@ -156,88 +202,106 @@ function App() {
   return (
     <div className="container">
       <p className='brand-name'>Screen Time Discipline</p>
-      <div className="add-site-form">
-        <h2>Block a Website</h2>
-        <div className="input-group">
-          <input
-            type="text"
-            placeholder="Enter website URL (e.g., example.com)"
-            value={inputUrl}
-            onChange={(e) => {
-              setInputUrl(e.target.value);
-              setError('');
-            }}
-            onKeyDown={handleKeyDown}
-            className={error ? 'input-error' : ''}
-          />
+      
+      {!showForm && (
+        <div className="add-new-section">
+          <button onClick={handleAddNew} className="add-new-btn">
+            + Add New Site
+          </button>
         </div>
-        <div className="time-range-group">
-          <div className="time-select">
-            <label>Block From</label>
-            <select
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-              className="time-dropdown"
-            >
-              {timeOptions.map((option) => (
-                <option key={`start-${option.value}`} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+      )}
+
+      {showForm && (
+        <div className="add-site-form">
+          <h2>{editingUrl ? 'Edit Website' : 'Block a Website'}</h2>
+          <div className="input-group">
+            <input
+              type="text"
+              placeholder="Enter website URL (e.g., example.com)"
+              value={inputUrl}
+              onChange={(e) => {
+                setInputUrl(e.target.value);
+                setError('');
+              }}
+              onKeyDown={handleKeyDown}
+              className={error ? 'input-error' : ''}
+              disabled={!!editingUrl}
+            />
           </div>
-          <div className="time-select">
-            <label>Block Until</label>
-            <select
-              value={endTime}
-              onChange={(e) => setEndTime(e.target.value)}
-              className="time-dropdown"
-            >
-              {timeOptions.map((option) => (
-                <option key={`end-${option.value}`} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div className="days-select-group">
-          <label>Block on days</label>
-          <div className="days-dropdown-container">
-            <button 
-              type="button"
-              className="days-dropdown-btn"
-              onClick={() => setShowDaysDropdown(!showDaysDropdown)}
-            >
-              {getSelectedDaysText()}
-              <span className="dropdown-arrow">{showDaysDropdown ? '▲' : '▼'}</span>
-            </button>
-            {showDaysDropdown && (
-              <div className="days-dropdown-menu">
-                {DAYS_OF_WEEK.map((day) => (
-                  <label key={day.value} className="day-checkbox-item">
-                    <input
-                      type="checkbox"
-                      checked={selectedDays.includes(day.value)}
-                      onChange={() => toggleDay(day.value)}
-                    />
-                    <span>{day.label}</span>
-                  </label>
+          <div className="time-range-group">
+            <div className="time-select">
+              <label>Block From</label>
+              <select
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+                className="time-dropdown"
+              >
+                {timeOptions.map((option) => (
+                  <option key={`start-${option.value}`} value={option.value}>
+                    {option.label}
+                  </option>
                 ))}
-                <div className="days-dropdown-actions">
-                  <button type="button" onClick={() => setSelectedDays(ALL_DAYS)}>All</button>
-                  <button type="button" onClick={() => setSelectedDays([])}>None</button>
-                </div>
-              </div>
-            )}
+              </select>
+            </div>
+            <div className="time-select">
+              <label>Block Until</label>
+              <select
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+                className="time-dropdown"
+              >
+                {timeOptions.map((option) => (
+                  <option key={`end-${option.value}`} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
+          <div className="days-select-group">
+            <label>Block on days</label>
+            <div className="days-dropdown-container">
+              <button 
+                type="button"
+                className="days-dropdown-btn"
+                onClick={() => setShowDaysDropdown(!showDaysDropdown)}
+              >
+                {getSelectedDaysText()}
+                <span className="dropdown-arrow">{showDaysDropdown ? '▲' : '▼'}</span>
+              </button>
+              {showDaysDropdown && (
+                <div className="days-dropdown-menu">
+                  {DAYS_OF_WEEK.map((day) => (
+                    <label key={day.value} className="day-checkbox-item">
+                      <input
+                        type="checkbox"
+                        checked={selectedDays.includes(day.value)}
+                        onChange={() => toggleDay(day.value)}
+                      />
+                      <span>{day.label}</span>
+                    </label>
+                  ))}
+                  <div className="days-dropdown-actions">
+                    <button type="button" onClick={() => setSelectedDays(ALL_DAYS)}>All</button>
+                    <button type="button" onClick={() => setSelectedDays([])}>None</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="form-actions">
+            <button onClick={handleAddOrUpdateSite} className="add-btn">
+              {editingUrl ? 'Update Site' : 'Add Site'}
+            </button>
+            <button onClick={handleCancelEdit} className="cancel-btn">
+              Cancel
+            </button>
+          </div>
+          {error && <p className="error-message">{error}</p>}
         </div>
-        <button onClick={handleAddSite} className="add-btn full-width">
-          Add Site
-        </button>
-        {error && <p className="error-message">{error}</p>}
-      </div>
-       <div className="discipline-message-form">
+      )}
+      
+      <div className="discipline-message-form">
         <h2>Discipline Message</h2>
         <p className="form-description">This message will be shown when visiting blocked sites</p>
         <textarea
@@ -268,13 +332,22 @@ function App() {
                     {formatDaysDisplay(site.blockedDays)}
                   </span>
                 </div>
-                <button
-                  onClick={() => handleRemoveSite(site.url)}
-                  className="remove-btn"
-                  title="Remove from blocked list"
-                >
-                  ✕
-                </button>
+                <div className="site-actions">
+                  <button
+                    onClick={() => handleEditSite(site)}
+                    className="edit-btn"
+                    title="Edit site"
+                  >
+                    ✎
+                  </button>
+                  <button
+                    onClick={() => handleRemoveSite(site.url)}
+                    className="remove-btn"
+                    title="Remove from blocked list"
+                  >
+                    ✕
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

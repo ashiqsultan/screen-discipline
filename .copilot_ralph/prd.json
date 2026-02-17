@@ -1,12 +1,5 @@
 [
   {
-    "id": 2,
-    "title": "Add discpline message",
-    "description": "Add a texting input fail to get the discipline message from the user and when the user tries to visit Visit a blocked page then we should display this message",
-    "plan": "",
-    "isDone": true
-  },
-  {
     "id": 3,
     "title": "Add time for each blocked page",
     "description": "For each webpage, add a new field called time . Follow the users browser time Now we need to block the webpage only when the user tries to visit that blockage in that particular time range . Which means this field should accept a time range example 9 AM to 9 PM So we should get to time input Make sure we show a drop down to let the user pick time So the drop will show for example 30 minutes breaking of time",
@@ -25,6 +18,13 @@
     "title": "The input values are not displaying",
     "description": "In the form to input the time and date, I am able to see the drop-down vent, clicked and able to pick the value and the value is getting saved But the problem is that I am not able to see the selected value in the field\tI think there is some error with the displaying them. I think there is some issue with dark mode. Remove dark mode completely",
     "plan": "1. Identify root cause: style.css sets dark mode with white text globally, while App.css sets white backgrounds\n2. Add explicit color property to .time-dropdown selector in App.css (color: #333)\n3. Add color property to .days-dropdown-btn selector in App.css (color: #333)\n4. Optionally add 'select' and 'option' global selectors in App.css with color: #333 for consistency\n5. Test by opening extension popup and verifying selected values display correctly in dropdowns",
+    "isDone": true
+  },
+  {
+    "id": 6,
+    "title": "Make blocked sites editable",
+    "description": "Right now, the list of blocked websites are shown at the bottom , And the blocked websites can be removed with the X button, but I also wanted to show edit button so that the blocked website opens in the form and user will be able to edit them. Make the necessary changes to the form to make it as a new or edit mode. My plan is that do not show the form at the opening of the plug-in rather show a button to open new form. For example, button name add new site only when that button is clicked you need to show the form and below that show the list of website websites, which is blocked and when the edit button is clicked, open the edit form.\u001b[C",
+    "plan": "",
     "isDone": true
   }
 ]

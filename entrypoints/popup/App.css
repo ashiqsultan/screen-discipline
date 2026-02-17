@@ -341,3 +341,73 @@ h2 {
 select, option {
   color: #333;
 }
+
+/* Add New Site button */
+.add-new-section {
+  text-align: center;
+}
+
+.add-new-btn {
+  padding: 0.75rem 1.5rem;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1rem;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.add-new-btn:hover {
+  background: #357abd;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.form-actions .add-btn {
+  flex: 1;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  background: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.cancel-btn:hover {
+  background: #7f8c8d;
+}
+
+/* Site Actions (Edit and Remove buttons) */
+.site-actions {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.edit-btn {
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+.edit-btn:hover {
+  background: #e8f4ff;
+  color: #4a90d9;
+}
