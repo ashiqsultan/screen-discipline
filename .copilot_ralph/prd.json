@@ -1,0 +1,16 @@
+[
+  {
+    "id": 0,
+    "title": "UI to add websites to block",
+    "description": "Add a feature to add a website to be blocked. check if the extension has a way to presist the list of data if not install any lib of your choice. to store the list of websites the user has added to the blocked sites the website. Validate the the input to check is user adding a valid url example use a regex",
+    "plan": "1. Add 'storage' permission to wxt.config.ts manifest.permissions\n2. Create utils/storage.ts with storage.defineItem<string[]>('local:blockedSites', { fallback: [] })\n3. Update entrypoints/popup/App.tsx:\n   - Add state for input URL and blockedSites list\n   - Add input field + Add button for new URLs\n   - Create URL validation regex (e.g., /^(https?:\\/\\/)?([\\w.-]+)\\.([a-z]{2,})/i)\n   - Display list of blocked sites with remove buttons\n   - Use useEffect to load blockedSites from storage on mount\n   - Wire add/remove handlers to update storage\n4. Update popup CSS for form styling",
+    "isDone": true
+  },
+  {
+    "id": 1,
+    "title": "Block the websites",
+    "description": "When the user visits a webpage that they added to the block list then the extension should block that and show a static message \"control your self\"",
+    "plan": "1. Update entrypoints/content.ts matches to ['*://*/*'] to run on all websites\n2. In content script main():\n   - Import blockedSites from utils/storage.ts\n   - Get current page hostname/URL\n   - Check if current site matches any blocked site pattern\n   - If matched, replace document.body with 'control your self' message\n3. Use storage.watch() in content script to react to blocklist changes\n4. Style the blocked page message with centered text",
+    "isDone": false
+  }
+]

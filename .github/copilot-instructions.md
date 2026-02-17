@@ -1,7 +1,8 @@
 # Copilot Instructions for screen_time_discpline
 
 ## About the Project
-This is a browser extension project structured with WXT and React. TypeScript is used in this project. WXT is a framework for building browser extensions.
+This is a browser extension project structured with WXT and React. TypeScript is used in this project. WXT is a framework for building browser extensions. 
+High level idea of this extension is to help user to discpline browser screen time.
 
 ## Files and Directories Explained
 .output/: All build artifacts will go here
