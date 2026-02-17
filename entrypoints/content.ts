@@ -1,4 +1,4 @@
-import { blockedSitesStorage, disciplineMessageStorage } from '@/utils/storage';
+import { blockedSitesStorage, disciplineMessageStorage, isWithinTimeRange } from '@/utils/storage';
 
 export default defineContentScript({
   matches: ['*://*/*'],
@@ -8,14 +8,15 @@ export default defineContentScript({
     // Check if current site should be blocked
     const checkAndBlock = async () => {
       const blockedSites = await blockedSitesStorage.getValue();
-      const isBlocked = blockedSites.some(site => {
-        const normalizedSite = site.toLowerCase();
+      const matchedSite = blockedSites.find(site => {
+        const normalizedSite = site.url.toLowerCase();
         // Match if the hostname contains the blocked site pattern
         return currentHostname === normalizedSite || 
                currentHostname.endsWith('.' + normalizedSite);
       });
       
-      if (isBlocked) {
+      // Check if site matches and current time is within blocked time range
+      if (matchedSite && isWithinTimeRange(matchedSite.startTime, matchedSite.endTime)) {
         const message = await disciplineMessageStorage.getValue();
         showBlockedMessage(message);
       }

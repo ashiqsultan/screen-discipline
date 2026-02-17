@@ -9,3 +9,12 @@ Implemented UI to add/remove blocked websites with the following changes:
 4. Updated App.css with clean form styling for the popup interface
 
 URL validation uses regex `/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/[\w.-]*)*\/?$/i` to validate domain formats. URLs are normalized (protocol stripped, lowercase) before storage to prevent duplicates.
+
+---
+[2026-02-17T06:56:31.465Z]
+[2] Add discpline message
+Added discipline message feature with the following changes:
+1. Created `disciplineMessageStorage` in utils/storage.ts using WXT's storage API with a default fallback message
+2. Added a textarea input in the popup (App.tsx) allowing users to customize their discipline message, with a "Save Message" button that shows confirmation feedback
+3. Updated App.css with styling for the new discipline message form section (blue-tinted background to differentiate from the site blocking form)
+4. Modified content.ts to fetch and display the user's custom discipline message when blocking sites, with HTML escaping to prevent XSS vulnerabilities

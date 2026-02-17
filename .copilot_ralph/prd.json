@@ -11,7 +11,7 @@
     "title": "Add time for each blocked page",
     "description": "For each webpage, add a new field called time . Follow the users browser time Now we need to block the webpage only when the user tries to visit that blockage in that particular time range . Which means this field should accept a time range example 9 AM to 9 PM So we should get to time input Make sure we show a drop down to let the user pick time So the drop will show for example 30 minutes breaking of time",
     "plan": "",
-    "isDone": false
+    "isDone": true
   },
   {
     "id": 4,

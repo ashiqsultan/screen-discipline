@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { blockedSitesStorage, disciplineMessageStorage } from '@/utils/storage';
+import { useState, useEffect, useMemo } from 'react';
+import { blockedSitesStorage, disciplineMessageStorage, generateTimeOptions, BlockedSite } from '@/utils/storage';
 import './App.css';
 
 // URL validation regex - matches domain names with optional protocol
@@ -7,10 +7,14 @@ const URL_REGEX = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/[\w.-]*)*\/?$/i;
 
 function App() {
   const [inputUrl, setInputUrl] = useState('');
-  const [blockedSites, setBlockedSites] = useState<string[]>([]);
+  const [blockedSites, setBlockedSites] = useState<BlockedSite[]>([]);
   const [error, setError] = useState('');
   const [disciplineMessage, setDisciplineMessage] = useState('');
   const [messageSaved, setMessageSaved] = useState(false);
+  const [startTime, setStartTime] = useState('09:00');
+  const [endTime, setEndTime] = useState('21:00');
+
+  const timeOptions = useMemo(() => generateTimeOptions(), []);
 
   useEffect(() => {
     // Load blocked sites from storage on mount
@@ -51,6 +55,14 @@ function App() {
     return normalized;
   };
 
+  // Format time for display (convert 24h to 12h format)
+  const formatTimeDisplay = (time: string): string => {
+    const [hour, minute] = time.split(':').map(Number);
+    const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+    const amPm = hour < 12 ? 'AM' : 'PM';
+    return `${displayHour}:${minute.toString().padStart(2, '0')} ${amPm}`;
+  };
+
   const handleAddSite = async () => {
     const trimmedUrl = inputUrl.trim();
     
@@ -66,19 +78,25 @@ function App() {
 
     const normalizedUrl = normalizeUrl(trimmedUrl);
 
-    if (blockedSites.includes(normalizedUrl)) {
+    if (blockedSites.some(site => site.url === normalizedUrl)) {
       setError('This site is already in the blocked list');
       return;
     }
 
-    const newBlockedSites = [...blockedSites, normalizedUrl];
+    const newBlockedSite: BlockedSite = {
+      url: normalizedUrl,
+      startTime,
+      endTime,
+    };
+
+    const newBlockedSites = [...blockedSites, newBlockedSite];
     await blockedSitesStorage.setValue(newBlockedSites);
     setInputUrl('');
     setError('');
   };
 
   const handleRemoveSite = async (siteToRemove: string) => {
-    const newBlockedSites = blockedSites.filter((site) => site !== siteToRemove);
+    const newBlockedSites = blockedSites.filter((site) => site.url !== siteToRemove);
     await blockedSitesStorage.setValue(newBlockedSites);
   };
 
@@ -126,10 +144,40 @@ function App() {
             onKeyDown={handleKeyDown}
             className={error ? 'input-error' : ''}
           />
-          <button onClick={handleAddSite} className="add-btn">
-            Add
-          </button>
         </div>
+        <div className="time-range-group">
+          <div className="time-select">
+            <label>Block From</label>
+            <select
+              value={startTime}
+              onChange={(e) => setStartTime(e.target.value)}
+              className="time-dropdown"
+            >
+              {timeOptions.map((option) => (
+                <option key={`start-${option.value}`} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="time-select">
+            <label>Block Until</label>
+            <select
+              value={endTime}
+              onChange={(e) => setEndTime(e.target.value)}
+              className="time-dropdown"
+            >
+              {timeOptions.map((option) => (
+                <option key={`end-${option.value}`} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <button onClick={handleAddSite} className="add-btn full-width">
+          Add Site
+        </button>
         {error && <p className="error-message">{error}</p>}
       </div>
 
@@ -140,10 +188,15 @@ function App() {
         ) : (
           <ul>
             {blockedSites.map((site) => (
-              <li key={site}>
-                <span className="site-name">{site}</span>
+              <li key={site.url}>
+                <div className="site-info">
+                  <span className="site-name">{site.url}</span>
+                  <span className="site-time">
+                    {formatTimeDisplay(site.startTime)} - {formatTimeDisplay(site.endTime)}
+                  </span>
+                </div>
                 <button
-                  onClick={() => handleRemoveSite(site)}
+                  onClick={() => handleRemoveSite(site.url)}
                   className="remove-btn"
                   title="Remove from blocked list"
                 >
