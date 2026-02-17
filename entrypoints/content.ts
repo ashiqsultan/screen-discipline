@@ -1,4 +1,4 @@
-import { blockedSitesStorage, disciplineMessageStorage, isWithinTimeRange } from '@/utils/storage';
+import { blockedSitesStorage, disciplineMessageStorage, isWithinTimeRange, isBlockedDay } from '@/utils/storage';
 
 export default defineContentScript({
   matches: ['*://*/*'],
@@ -15,10 +15,14 @@ export default defineContentScript({
                currentHostname.endsWith('.' + normalizedSite);
       });
       
-      // Check if site matches and current time is within blocked time range
-      if (matchedSite && isWithinTimeRange(matchedSite.startTime, matchedSite.endTime)) {
-        const message = await disciplineMessageStorage.getValue();
-        showBlockedMessage(message);
+      // Check if site matches, current time is within blocked time range, and current day is blocked
+      if (matchedSite) {
+        const blockedDays = matchedSite.blockedDays ?? [0, 1, 2, 3, 4, 5, 6]; // Default to all days for backward compatibility
+        
+        if (isBlockedDay(blockedDays) && isWithinTimeRange(matchedSite.startTime, matchedSite.endTime)) {
+          const message = await disciplineMessageStorage.getValue();
+          showBlockedMessage(message);
+        }
       }
     };
     

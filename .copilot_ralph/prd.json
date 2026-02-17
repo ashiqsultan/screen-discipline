@@ -18,6 +18,6 @@
     "title": "Add days",
     "description": "The user should be able to pick the days of the week in which their website should be blocked. Show a small drop-down to pick the day of the week Make this as multi select so that users can select multiple days",
     "plan": "",
-    "isDone": false
+    "isDone": true
   }
 ]

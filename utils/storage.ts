@@ -1,10 +1,22 @@
 import { storage } from '#imports';
 
-// Interface for a blocked site with time range
+// Days of the week (0 = Sunday, 1 = Monday, etc.)
+export const DAYS_OF_WEEK = [
+  { value: 0, label: 'Sun' },
+  { value: 1, label: 'Mon' },
+  { value: 2, label: 'Tue' },
+  { value: 3, label: 'Wed' },
+  { value: 4, label: 'Thu' },
+  { value: 5, label: 'Fri' },
+  { value: 6, label: 'Sat' },
+] as const;
+
+// Interface for a blocked site with time range and days
 export interface BlockedSite {
   url: string;
-  startTime: string; // Format: "HH:MM" in 24-hour format
-  endTime: string;   // Format: "HH:MM" in 24-hour format
+  startTime: string;   // Format: "HH:MM" in 24-hour format
+  endTime: string;     // Format: "HH:MM" in 24-hour format
+  blockedDays: number[]; // Array of day numbers (0 = Sunday, 6 = Saturday)
 }
 
 export const blockedSitesStorage = storage.defineItem<BlockedSite[]>('local:blockedSites', {
@@ -54,4 +66,10 @@ export const isWithinTimeRange = (startTime: string, endTime: string): boolean =
   
   // Normal range (e.g., 9 AM to 9 PM)
   return currentMinutes >= startMinutes && currentMinutes < endMinutes;
+};
+
+// Check if current day is in the blocked days list
+export const isBlockedDay = (blockedDays: number[]): boolean => {
+  const currentDay = new Date().getDay(); // 0 = Sunday, 6 = Saturday
+  return blockedDays.includes(currentDay);
 };

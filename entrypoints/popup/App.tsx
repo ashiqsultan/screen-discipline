@@ -1,9 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
-import { blockedSitesStorage, disciplineMessageStorage, generateTimeOptions, BlockedSite } from '@/utils/storage';
+import { blockedSitesStorage, disciplineMessageStorage, generateTimeOptions, BlockedSite, DAYS_OF_WEEK } from '@/utils/storage';
 import './App.css';
 
 // URL validation regex - matches domain names with optional protocol
 const URL_REGEX = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/[\w.-]*)*\/?$/i;
+
+// Default to all days selected
+const ALL_DAYS = DAYS_OF_WEEK.map(d => d.value);
 
 function App() {
   const [inputUrl, setInputUrl] = useState('');
@@ -13,6 +16,8 @@ function App() {
   const [messageSaved, setMessageSaved] = useState(false);
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('21:00');
+  const [selectedDays, setSelectedDays] = useState<number[]>(ALL_DAYS);
+  const [showDaysDropdown, setShowDaysDropdown] = useState(false);
 
   const timeOptions = useMemo(() => generateTimeOptions(), []);
 
@@ -63,6 +68,36 @@ function App() {
     return `${displayHour}:${minute.toString().padStart(2, '0')} ${amPm}`;
   };
 
+  // Format days for display in the list
+  const formatDaysDisplay = (days: number[]): string => {
+    if (!days || days.length === 0) return 'No days';
+    if (days.length === 7) return 'Every day';
+    
+    // Sort days starting from Sunday
+    const sortedDays = [...days].sort((a, b) => a - b);
+    return sortedDays.map(d => DAYS_OF_WEEK.find(day => day.value === d)?.label).join(', ');
+  };
+
+  // Get display text for selected days in dropdown button
+  const getSelectedDaysText = (): string => {
+    if (selectedDays.length === 0) return 'Select days';
+    if (selectedDays.length === 7) return 'Every day';
+    if (selectedDays.length <= 3) {
+      const sortedDays = [...selectedDays].sort((a, b) => a - b);
+      return sortedDays.map(d => DAYS_OF_WEEK.find(day => day.value === d)?.label).join(', ');
+    }
+    return `${selectedDays.length} days selected`;
+  };
+
+  // Toggle a day in selection
+  const toggleDay = (dayValue: number) => {
+    setSelectedDays(prev => 
+      prev.includes(dayValue)
+        ? prev.filter(d => d !== dayValue)
+        : [...prev, dayValue]
+    );
+  };
+
   const handleAddSite = async () => {
     const trimmedUrl = inputUrl.trim();
     
@@ -83,10 +118,16 @@ function App() {
       return;
     }
 
+    if (selectedDays.length === 0) {
+      setError('Please select at least one day');
+      return;
+    }
+
     const newBlockedSite: BlockedSite = {
       url: normalizedUrl,
       startTime,
       endTime,
+      blockedDays: selectedDays,
     };
 
     const newBlockedSites = [...blockedSites, newBlockedSite];
@@ -175,6 +216,37 @@ function App() {
             </select>
           </div>
         </div>
+        <div className="days-select-group">
+          <label>Block on days</label>
+          <div className="days-dropdown-container">
+            <button 
+              type="button"
+              className="days-dropdown-btn"
+              onClick={() => setShowDaysDropdown(!showDaysDropdown)}
+            >
+              {getSelectedDaysText()}
+              <span className="dropdown-arrow">{showDaysDropdown ? '▲' : '▼'}</span>
+            </button>
+            {showDaysDropdown && (
+              <div className="days-dropdown-menu">
+                {DAYS_OF_WEEK.map((day) => (
+                  <label key={day.value} className="day-checkbox-item">
+                    <input
+                      type="checkbox"
+                      checked={selectedDays.includes(day.value)}
+                      onChange={() => toggleDay(day.value)}
+                    />
+                    <span>{day.label}</span>
+                  </label>
+                ))}
+                <div className="days-dropdown-actions">
+                  <button type="button" onClick={() => setSelectedDays(ALL_DAYS)}>All</button>
+                  <button type="button" onClick={() => setSelectedDays([])}>None</button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
         <button onClick={handleAddSite} className="add-btn full-width">
           Add Site
         </button>
@@ -193,6 +265,9 @@ function App() {
                   <span className="site-name">{site.url}</span>
                   <span className="site-time">
                     {formatTimeDisplay(site.startTime)} - {formatTimeDisplay(site.endTime)}
+                  </span>
+                  <span className="site-days">
+                    {formatDaysDisplay(site.blockedDays)}
                   </span>
                 </div>
                 <button
