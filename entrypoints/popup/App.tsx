@@ -19,6 +19,8 @@ function App() {
   const [selectedDays, setSelectedDays] = useState<number[]>(ALL_DAYS);
   const [showDaysDropdown, setShowDaysDropdown] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [showDisciplineMessage, setShowDisciplineMessage] = useState(false);
+  const [showBlockedSites, setShowBlockedSites] = useState(true);
   const [editingUrl, setEditingUrl] = useState<string | null>(null);
 
   const timeOptions = useMemo(() => generateTimeOptions(), []);
@@ -302,55 +304,76 @@ function App() {
       )}
       
       <div className="discipline-message-form">
-        <h2>Discipline Message</h2>
-        <p className="form-description">This message will be shown when visiting blocked sites</p>
-        <textarea
-          placeholder="Enter your discipline message..."
-          value={disciplineMessage}
-          onChange={(e) => setDisciplineMessage(e.target.value)}
-          rows={3}
-        />
-        <button onClick={handleSaveMessage} className="save-btn">
-          {messageSaved ? '✓ Saved' : 'Save Message'}
-        </button>
+        <div 
+          className="accordion-header" 
+          onClick={() => setShowDisciplineMessage(!showDisciplineMessage)}
+        >
+          <h2>Message to show</h2>
+          <span className="dropdown-arrow">{showDisciplineMessage ? '▲' : '▼'}</span>
+        </div>
+        
+        {showDisciplineMessage && (
+          <div className="accordion-content">
+            <textarea
+              placeholder="Enter your discipline message..."
+              value={disciplineMessage}
+              onChange={(e) => setDisciplineMessage(e.target.value)}
+              rows={3}
+            />
+            <button onClick={handleSaveMessage} className="save-btn">
+              {messageSaved ? '✓ Saved' : 'Save Message'}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="blocked-sites-list">
-        <h2>Blocked Sites ({blockedSites.length})</h2>
-        {blockedSites.length === 0 ? (
-          <p className="empty-message">No sites blocked yet</p>
-        ) : (
-          <ul>
-            {blockedSites.map((site) => (
-              <li key={site.url}>
-                <div className="site-info">
-                  <span className="site-name">{site.url}</span>
-                  <span className="site-time">
-                    {formatTimeDisplay(site.startTime)} - {formatTimeDisplay(site.endTime)}
-                  </span>
-                  <span className="site-days">
-                    {formatDaysDisplay(site.blockedDays)}
-                  </span>
-                </div>
-                <div className="site-actions">
-                  <button
-                    onClick={() => handleEditSite(site)}
-                    className="edit-btn"
-                    title="Edit site"
-                  >
-                    ✎
-                  </button>
-                  <button
-                    onClick={() => handleRemoveSite(site.url)}
-                    className="remove-btn"
-                    title="Remove from blocked list"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div 
+          className="accordion-header" 
+          onClick={() => setShowBlockedSites(!showBlockedSites)}
+        >
+          <h2>Blocked Sites ({blockedSites.length})</h2>
+          <span className="dropdown-arrow">{showBlockedSites ? '▲' : '▼'}</span>
+        </div>
+        
+        {showBlockedSites && (
+          <div className="accordion-content">
+            {blockedSites.length === 0 ? (
+              <p className="empty-message">No sites blocked yet</p>
+            ) : (
+              <ul>
+                {blockedSites.map((site) => (
+                  <li key={site.url}>
+                    <div className="site-info">
+                      <span className="site-name">{site.url}</span>
+                      <span className="site-time">
+                        {formatTimeDisplay(site.startTime)} - {formatTimeDisplay(site.endTime)}
+                      </span>
+                      <span className="site-days">
+                        {formatDaysDisplay(site.blockedDays)}
+                      </span>
+                    </div>
+                    <div className="site-actions">
+                      <button
+                        onClick={() => handleEditSite(site)}
+                        className="edit-btn"
+                        title="Edit site"
+                      >
+                        ✎
+                      </button>
+                      <button
+                        onClick={() => handleRemoveSite(site.url)}
+                        className="remove-btn"
+                        title="Remove from blocked list"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -41,3 +41,8 @@ Added multi-select day-of-week picker for blocked websites. Updated the BlockedS
 [2026-02-17T07:41:39.609Z]
 [5] The input values are not displaying
 Successfully fixed the dark mode display issue where dropdown values were invisible. Removed all dark mode styling from style.css (changed from dark background with white text to light mode only with dark text). Added explicit color: #333 property to .time-dropdown, .days-dropdown-btn, and all select/option elements in App.css. The extension now displays all dropdown values clearly with dark text on white backgrounds. Build completed successfully and changes verified in compiled CSS output.
+
+---
+[2026-02-17T07:52:04.879Z]
+[6] Make blocked sites editable
+Successfully implemented editable blocked sites with form toggle functionality. The form is now hidden by default and shows an "Add New Site" button at the top. When clicked, the form appears for adding a new site. Each blocked site in the list now has an edit button (pencil icon) alongside the existing remove button. When edit is clicked, the form opens in edit mode with all site details pre-populated (URL is disabled to prevent changing the site identifier). The form dynamically changes its title and button text based on whether it's in add or edit mode. Added a cancel button to close the form without saving changes. Form automatically resets and closes after successful add or update operations. New CSS styles added for the add-new-btn, form-actions section with flexbox layout for action buttons, cancel-btn with gray styling, site-actions container to hold both edit and remove buttons, and edit-btn with blue hover effect to distinguish from the red remove button.

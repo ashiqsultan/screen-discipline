@@ -1,190 +1,206 @@
+:root {
+  /* Trello-like Colors */
+  --trello-bg: #F4F5F7;
+  --trello-fg: #378BA9; /* Primary Action / Brand Color */
+  --trello-dark-blue: #026AA7; /* Hover / Darker Brand Color */
+  --trello-text: #172B4D; /* Main Text */
+  --trello-text-quiet: #5E6C84; /* Secondary Text */
+  --trello-white: #FFFFFF;
+  --trello-gray-hover: #EBECF0; /* Light gray for hover states */
+  --trello-border: #DFE1E6;
+  --trello-red: #EB5A46;
+  --trello-green: #61BD4F;
+
+  --border-radius: 3px; /* Trello uses slightly rounded corners */
+  --card-radius: 3px;
+  --input-radius: 3px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--trello-bg);
+  color: var(--trello-text);
+}
+
 #root {
-  min-width: 350px;
-  padding: 1rem;
+  width: 350px;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .brand-name {
-  font-size: 1rem;
-  font-weight: bold;
-  color: #4a90d9;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--trello-fg);
+  margin: 0 0 8px 0;
   text-align: center;
-}
-
-h1 {
-  font-size: 1.4rem;
-  margin: 0;
-  text-align: center;
-  color: #333;
 }
 
 h2 {
   font-size: 1rem;
-  margin: 0 0 0.75rem 0;
-  color: #555;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: var(--trello-text);
 }
 
-.add-site-form {
-  background: #f5f5f5;
-  padding: 1rem;
-  border-radius: 8px;
+/* Forms & Cards */
+.add-new-section,
+.add-site-form, 
+.discipline-message-form {
+  background: var(--trello-white);
+  padding: 12px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
 }
 
 .discipline-message-form {
-  background: #f0f7ff;
-  padding: 1rem;
-  border-radius: 8px;
+  border-top: none;
+  margin-top: 0;
 }
 
-.discipline-message-form .form-description {
-  font-size: 0.8rem;
-  color: #666;
-  margin: 0 0 0.75rem 0;
-}
-
-.discipline-message-form textarea {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  font-family: inherit;
-  resize: vertical;
-  min-height: 60px;
-  box-sizing: border-box;
-}
-
-.discipline-message-form textarea:focus {
-  outline: none;
-  border-color: #4a90d9;
-  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
-}
-
-.save-btn {
-  margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  width: 100%;
-}
-
-.save-btn:hover {
-  background: #219a52;
-}
-
-.input-group {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.input-group input {
-  flex: 1;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
-
-.input-group input:focus {
-  outline: none;
-  border-color: #4a90d9;
-  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
-}
-
-.input-group input.input-error {
-  border-color: #e74c3c;
-}
-
-.add-btn {
-  padding: 0.5rem 1rem;
-  background: #4a90d9;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.add-btn:hover {
-  background: #357abd;
-}
-
-.add-btn.full-width {
-  width: 100%;
-  margin-top: 0.75rem;
-}
-
-.time-range-group {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.time-select {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.time-select label {
-  font-size: 0.75rem;
-  color: #666;
-  font-weight: 500;
-}
-
-.time-dropdown {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+.form-description {
   font-size: 0.85rem;
-  background: white;
-  cursor: pointer;
-  color: #333;
+  color: var(--trello-text-quiet);
+  margin-bottom: 12px;
 }
 
-.time-dropdown:focus {
+/* Inputs */
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--trello-border);
+  border-radius: var(--input-radius);
+  font-size: 14px;
+  color: var(--trello-text);
+  box-sizing: border-box;
+  transition: background-color 0.2s, border-color 0.2s;
+  background-color: #FAFBFC;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
   outline: none;
-  border-color: #4a90d9;
-  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+  border-color: var(--trello-fg);
+  background-color: var(--trello-white);
+}
+
+.input-error {
+  border-color: var(--trello-red) !important;
 }
 
 .error-message {
-  color: #e74c3c;
-  font-size: 0.8rem;
-  margin: 0.5rem 0 0;
+  color: var(--trello-red);
+  font-size: 0.85rem;
+  margin-top: 8px;
 }
 
+/* Buttons */
+button {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  border: none;
+}
+
+.add-new-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text-quiet);
+  border-radius: var(--border-radius);
+  font-weight: 400;
+  text-align: left;
+}
+
+.add-new-btn:hover {
+  background-color: #DCDDE1; /* Slightly darker gray */
+  color: var(--trello-text);
+}
+
+.add-btn {
+  background-color: var(--trello-green);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background-color: #519839;
+}
+
+.save-btn {
+  background-color: var(--trello-fg);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  width: 100%;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background-color: var(--trello-dark-blue);
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: var(--trello-text-quiet);
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+}
+
+.cancel-btn:hover {
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+
+/* Blocked Sites List */
 .blocked-sites-list {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 1rem;
+  background: var(--trello-white);
+  padding: 12px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+.blocked-sites-list h2 {
+  font-size: 1rem;
+  /* padding-bottom: 8px; */
+  margin-bottom: 0;
+  color: var(--trello-text);
 }
 
 .blocked-sites-list ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  max-height: 200px;
-  overflow-y: auto;
 }
 
 .blocked-sites-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trello-border);
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem;
-  border-bottom: 1px solid #f0f0f0;
+  align-items: flex-start;
 }
 
 .blocked-sites-list li:last-child {
@@ -194,61 +210,70 @@ h2 {
 .site-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  flex: 1;
-  min-width: 0;
+  gap: 4px;
 }
 
 .site-name {
-  font-size: 0.9rem;
-  color: #333;
-  word-break: break-all;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--trello-text);
 }
 
-.site-time {
-  font-size: 0.75rem;
-  color: #888;
+.site-time, .site-days {
+  font-size: 12px;
+  color: var(--trello-text-quiet);
 }
 
-.site-days {
-  font-size: 0.7rem;
-  color: #4a90d9;
-  font-weight: 500;
+/* Action Buttons (Edit/Remove) */
+.site-actions {
+  display: flex;
+  gap: 4px;
 }
 
-.remove-btn {
+.edit-btn, .remove-btn {
   background: transparent;
-  border: none;
-  color: #999;
+  color: var(--trello-text-quiet);
+  padding: 6px;
+  border-radius: 3px;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.9rem;
-  border-radius: 4px;
+  transition: all 0.2s;
+  border: none;
+}
+
+.edit-btn:hover {
+  background-color: var(--trello-gray-hover);
+  color: var(--trello-text);
 }
 
 .remove-btn:hover {
-  background: #fee;
-  color: #e74c3c;
+  background-color: rgba(235, 90, 70, 0.1); /* Light red */
+  color: var(--trello-red);
 }
 
-.empty-message {
-  color: #999;
-  font-size: 0.9rem;
-  text-align: center;
-  margin: 0;
+/* Time & Day Selectors */
+.time-range-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
 }
 
-/* Days Selection Dropdown */
-.days-select-group {
-  margin-top: 0.75rem;
+.time-select {
+  flex: 1;
 }
 
-.days-select-group > label {
+.time-select label, .days-select-group label {
   display: block;
-  font-size: 0.75rem;
-  color: #666;
-  font-weight: 500;
-  margin-bottom: 0.25rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--trello-text-quiet);
+  margin-bottom: 4px;
 }
 
 .days-dropdown-container {
@@ -257,28 +282,21 @@ h2 {
 
 .days-dropdown-btn {
   width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  background: white;
-  cursor: pointer;
+  padding: 8px 12px;
+  border: 2px solid var(--trello-border);
+  border-radius: var(--input-radius);
+  background: #FAFBFC;
   text-align: left;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #333;
+  color: var(--trello-text);
+  font-weight: 400;
+  cursor: pointer;
 }
 
-.days-dropdown-btn:focus {
-  outline: none;
-  border-color: #4a90d9;
-  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
-}
-
-.dropdown-arrow {
-  font-size: 0.65rem;
-  color: #666;
+.days-dropdown-btn:hover {
+  background-color: var(--trello-gray-hover);
 }
 
 .days-dropdown-menu {
@@ -287,127 +305,79 @@ h2 {
   left: 0;
   right: 0;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  z-index: 100;
-  margin-top: 2px;
+  border: 1px solid var(--trello-border);
+  border-radius: var(--input-radius);
+  box-shadow: 0 8px 16px -4px rgba(9,30,66,0.25), 0 0 0 1px rgba(9,30,66,0.08);
+  z-index: 10;
+  padding: 8px;
+  margin-top: 4px;
 }
 
 .day-checkbox-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 3px;
   cursor: pointer;
-  transition: background 0.15s;
 }
 
 .day-checkbox-item:hover {
-  background: #f5f5f5;
+  background-color: var(--trello-gray-hover);
 }
 
-.day-checkbox-item input[type='checkbox'] {
+.day-checkbox-item input {
+  margin: 0; 
   cursor: pointer;
 }
 
 .day-checkbox-item span {
-  font-size: 0.85rem;
-  color: #333;
+  font-size: 14px;
+  color: var(--trello-text);
 }
 
 .days-dropdown-actions {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-top: 1px solid #eee;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--trello-border);
 }
 
 .days-dropdown-actions button {
-  flex: 1;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background: #f9f9f9;
-  cursor: pointer;
+  font-size: 12px;
+  color: var(--trello-text-quiet);
+  background: none;
+  padding: 6px;
+  font-weight: 400;
 }
 
 .days-dropdown-actions button:hover {
-  background: #eee;
+  text-decoration: underline;
+  color: var(--trello-text);
 }
 
-/* Ensure all select/option elements have dark text */
-select, option {
-  color: #333;
-}
-
-/* Add New Site button */
-.add-new-section {
+.empty-message {
   text-align: center;
+  color: var(--trello-text-quiet);
+  padding: 32px 0;
+  font-size: 14px;
 }
 
-.add-new-btn {
-  padding: 0.75rem 1.5rem;
-  background: #4a90d9;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 1rem;
-  width: 100%;
-  transition: background 0.2s;
-}
-
-.add-new-btn:hover {
-  background: #357abd;
-}
-
-/* Form Actions */
-.form-actions {
+/* Accordion styles */
+.accordion-header {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.form-actions .add-btn {
-  flex: 1;
-}
-
-.cancel-btn {
-  flex: 1;
-  padding: 0.5rem 1rem;
-  background: #95a5a6;
-  color: white;
-  border: none;
-  border-radius: 4px;
+  justify-content: space-between;
+  align-items: center;
   cursor: pointer;
-  font-weight: 500;
+  padding: 4px 0;
 }
 
-.cancel-btn:hover {
-  background: #7f8c8d;
-}
-
-/* Site Actions (Edit and Remove buttons) */
-.site-actions {
-  display: flex;
-  gap: 0.25rem;
-  margin-left: 0.5rem;
-}
-
-.edit-btn {
-  background: transparent;
-  border: none;
-  color: #999;
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
+.accordion-header h2 {
+  margin: 0;
   font-size: 1rem;
-  border-radius: 4px;
 }
 
-.edit-btn:hover {
-  background: #e8f4ff;
-  color: #4a90d9;
+.accordion-content {
+  margin-top: 12px;
 }
