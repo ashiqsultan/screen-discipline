@@ -1,5 +1,6 @@
 import { useBlockedSitesStore } from '../store/useBlockedSitesStore';
 import { DayPicker } from './DayPicker';
+import { TimeRangeSlider } from './TimeRangeSlider';
 import './BlockedSiteForm.css';
 
 export function BlockedSiteForm() {
@@ -28,17 +29,15 @@ export function BlockedSiteForm() {
 
   if (!showForm) {
     return (
-      <div className="add-new-section">
-        <button onClick={handleAddNew} className="add-new-btn">
-          + Add New Site
-        </button>
-      </div>
+      <button onClick={handleAddNew} className="add-new-btn">
+        + Add New Site
+      </button>
     );
   }
 
   return (
     <div className="add-site-form">
-      <h2>{editingUrl ? 'Edit Website' : 'Block a Website'}</h2>
+      <p>{editingUrl ? 'Edit Website' : 'Block a Website'}</p>
       <div className="input-group">
         <input
           type="text"
@@ -60,26 +59,13 @@ export function BlockedSiteForm() {
           <span>Block all day</span>
         </label>
       </div>
-      <div className="time-range-group">
-        <div className="time-select">
-          <label>Block From</label>
-          <input
-            type="time"
-            value={startTime}
-            onChange={(e) => setStartTime(e.target.value)}
-            disabled={isAllDay}
-          />
-        </div>
-        <div className="time-select">
-          <label>Block Until</label>
-          <input
-            type="time"
-            value={endTime}
-            onChange={(e) => setEndTime(e.target.value)}
-            disabled={isAllDay}
-          />
-        </div>
-      </div>
+      <TimeRangeSlider
+        startTime={startTime}
+        endTime={endTime}
+        onStartTimeChange={setStartTime}
+        onEndTimeChange={setEndTime}
+        disabled={isAllDay}
+      />
       <DayPicker />
       <div className="form-actions">
         <button onClick={handleAddOrUpdateSite} className="add-btn">

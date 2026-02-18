@@ -1,0 +1,131 @@
+/* TimeRangeSlider */
+.time-range-slider {
+  --slider-track-bg: var(--trello-gray-hover, #EBECF0);
+  --slider-range-bg: var(--trello-fg, #378BA9);
+  --slider-thumb-bg: var(--trello-white, #fff);
+  --slider-thumb-border: var(--trello-fg, #378BA9);
+
+  margin: 12px 0;
+}
+
+.time-range-slider--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Labels showing current values */
+.time-range-slider__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: var(--trello-text, #172B4D);
+}
+
+.time-range-slider__label strong {
+  color: var(--trello-text-quiet, #5E6C84);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+/* Track container – stacks both range inputs on top of each other */
+.time-range-slider__track-container {
+  position: relative;
+  height: 28px;
+}
+
+/* Painted track behind the thumbs */
+.time-range-slider__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: var(--slider-track-bg);
+  pointer-events: none;
+}
+
+/* Shared styles for both range inputs */
+.time-range-slider__input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none; /* let clicks pass through to the track */
+  outline: none;
+}
+
+/* Thumb — webkit */
+.time-range-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--slider-thumb-bg);
+  border: 2px solid var(--slider-thumb-border);
+  cursor: pointer;
+  pointer-events: all; /* re-enable interaction on the thumb itself */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.time-range-slider__input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.time-range-slider__input::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
+
+/* Thumb — Firefox */
+.time-range-slider__input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--slider-thumb-bg);
+  border: 2px solid var(--slider-thumb-border);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.time-range-slider__input::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Hide the default track rendering in Firefox */
+.time-range-slider__input::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* Webkit track – make it transparent so our custom track shows */
+.time-range-slider__input::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 6px;
+}
+
+/* Ensure the "end" slider's thumb sits on top for easier grabbing
+   when both are at the same slot */
+.time-range-slider__input--end {
+  z-index: 2;
+}
+
+/* Bound labels below the track */
+.time-range-slider__bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--trello-text-quiet, #5E6C84);
+  margin-top: 2px;
+}
