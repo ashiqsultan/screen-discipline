@@ -96,9 +96,9 @@
   padding: 4px 0;
 }
 
-.accordion-header h2 {
+.accordion-header p {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-sm);
 }
 
 .accordion-content {

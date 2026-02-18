@@ -80,7 +80,7 @@ export const useBlockedSitesStore = create<BlockedSitesState>((set, get) => ({
   error: '',
   messageSaved: false,
   showDisciplineMessage: false,
-  showBlockedSites: true,
+  showBlockedSites: false,
   
   // Data setters
   setBlockedSites: (sites) => set({ blockedSites: sites }),

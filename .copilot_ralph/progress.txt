@@ -64,3 +64,8 @@ Refactored App.tsx (383 lines) into smaller components using zustand for state m
 4. **Kept App.css** for shared styles (CSS variables, typography, inputs, buttons) while component-specific styles moved to their own files
 
 No prop drilling - components access state via `useBlockedSitesStore()` hook.
+
+---
+[2026-02-17T12:53:39.548Z]
+[8] Uodate the day picker dropdown
+Created a modern pill-based DayPicker component to replace the old checkbox dropdown. The new component displays days in a flex-wrap row layout with rounded pill buttons. Each pill toggles on click or via keyboard (Tab to navigate, Space/Enter to toggle) with proper ARIA attributes (role="checkbox", aria-checked) for accessibility. Selected pills show filled background with brand color, unselected show outline style. Added "Select All" and "Clear All" action buttons below the pills. All days are pre-selected by default (already configured in store). Removed old dropdown CSS to reduce bundle size.

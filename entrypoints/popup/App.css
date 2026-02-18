@@ -14,6 +14,17 @@
   --border-radius: 3px; /* Trello uses slightly rounded corners */
   --card-radius: 3px;
   --input-radius: 3px;
+
+  /* Use tailwind like fontsize css variables */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
 }
 
 body {
@@ -58,7 +69,7 @@ select {
   padding: 8px 12px;
   border: 2px solid var(--trello-border);
   border-radius: var(--input-radius);
-  font-size: 14px;
+  font-size: var(--text-xs);
   color: var(--trello-text);
   box-sizing: border-box;
   transition: background-color 0.2s, border-color 0.2s;
@@ -77,12 +88,12 @@ select:focus {
 button {
   cursor: pointer;
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--text-base);
   transition: background-color 0.2s;
   border: none;
 }
 
 .dropdown-arrow {
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: var(--trello-text-quiet);
 }

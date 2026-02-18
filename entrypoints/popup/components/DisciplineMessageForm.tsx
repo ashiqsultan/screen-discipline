@@ -17,7 +17,7 @@ export function DisciplineMessageForm() {
         className="accordion-header" 
         onClick={() => setShowDisciplineMessage(!showDisciplineMessage)}
       >
-        <h2>Message to show</h2>
+        <p>Message to show</p>
         <span className="dropdown-arrow">{showDisciplineMessage ? '▲' : '▼'}</span>
       </div>
       

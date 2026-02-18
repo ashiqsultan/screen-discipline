@@ -14,9 +14,9 @@
   padding: 4px 0;
 }
 
-.discipline-message-form .accordion-header h2 {
+.discipline-message-form .accordion-header p {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-sm);
 }
 
 .discipline-message-form .accordion-content {
@@ -31,6 +31,7 @@
   width: 100%;
   margin-top: 12px;
   font-weight: 600;
+  font-size: var(--text-sm);
 }
 
 .save-btn:hover {

@@ -16,7 +16,7 @@ export function BlockedSitesList() {
         className="accordion-header" 
         onClick={() => setShowBlockedSites(!showBlockedSites)}
       >
-        <h2>Blocked Sites ({blockedSites.length})</h2>
+        <p>Blocked Sites ({blockedSites.length})</p>
         <span className="dropdown-arrow">{showBlockedSites ? '▲' : '▼'}</span>
       </div>
       
