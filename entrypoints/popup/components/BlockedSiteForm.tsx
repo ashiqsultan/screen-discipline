@@ -1,5 +1,3 @@
-import { useMemo } from 'react';
-import { generateTimeOptions } from '@/utils/storage';
 import { useBlockedSitesStore } from '../store/useBlockedSitesStore';
 import { DayPicker } from './DayPicker';
 import './BlockedSiteForm.css';
@@ -12,15 +10,15 @@ export function BlockedSiteForm() {
     startTime,
     endTime,
     error,
+    isAllDay,
     setInputUrl,
     setStartTime,
     setEndTime,
+    setIsAllDay,
     handleAddNew,
     handleCancelEdit,
     handleAddOrUpdateSite,
   } = useBlockedSitesStore();
-
-  const timeOptions = useMemo(() => generateTimeOptions(), []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -52,34 +50,34 @@ export function BlockedSiteForm() {
           disabled={!!editingUrl}
         />
       </div>
+      <div className="all-day-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            checked={isAllDay}
+            onChange={(e) => setIsAllDay(e.target.checked)}
+          />
+          <span>Block all day</span>
+        </label>
+      </div>
       <div className="time-range-group">
         <div className="time-select">
           <label>Block From</label>
-          <select
+          <input
+            type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="time-dropdown"
-          >
-            {timeOptions.map((option) => (
-              <option key={`start-${option.value}`} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            disabled={isAllDay}
+          />
         </div>
         <div className="time-select">
           <label>Block Until</label>
-          <select
+          <input
+            type="time"
             value={endTime}
             onChange={(e) => setEndTime(e.target.value)}
-            className="time-dropdown"
-          >
-            {timeOptions.map((option) => (
-              <option key={`end-${option.value}`} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            disabled={isAllDay}
+          />
         </div>
       </div>
       <DayPicker />

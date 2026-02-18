@@ -19,7 +19,7 @@ export default defineContentScript({
       if (matchedSite) {
         const blockedDays = matchedSite.blockedDays ?? [0, 1, 2, 3, 4, 5, 6]; // Default to all days for backward compatibility
         
-        if (isBlockedDay(blockedDays) && isWithinTimeRange(matchedSite.startTime, matchedSite.endTime)) {
+        if (isBlockedDay(blockedDays) && isWithinTimeRange(matchedSite.startTime, matchedSite.endTime, matchedSite.isAllDay)) {
           const message = await disciplineMessageStorage.getValue();
           showBlockedMessage(message);
         }

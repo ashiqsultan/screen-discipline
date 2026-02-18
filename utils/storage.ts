@@ -17,6 +17,7 @@ export interface BlockedSite {
   startTime: string;   // Format: "HH:MM" in 24-hour format
   endTime: string;     // Format: "HH:MM" in 24-hour format
   blockedDays: number[]; // Array of day numbers (0 = Sunday, 6 = Saturday)
+  isAllDay?: boolean;  // If true, blocks all day regardless of time range
 }
 
 export const blockedSitesStorage = storage.defineItem<BlockedSite[]>('local:blockedSites', {
@@ -27,28 +28,10 @@ export const disciplineMessageStorage = storage.defineItem<string>('local:discip
   fallback: 'This site has been blocked to help you stay focused.',
 });
 
-// Generate time options in 30-minute intervals
-export const generateTimeOptions = (): { value: string; label: string }[] => {
-  const options: { value: string; label: string }[] = [];
-  
-  for (let hour = 0; hour < 24; hour++) {
-    for (let minute = 0; minute < 60; minute += 30) {
-      const value = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-      
-      // Format for display (12-hour format with AM/PM)
-      const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
-      const amPm = hour < 12 ? 'AM' : 'PM';
-      const label = `${displayHour}:${minute.toString().padStart(2, '0')} ${amPm}`;
-      
-      options.push({ value, label });
-    }
-  }
-  
-  return options;
-};
-
 // Check if current time is within a blocked time range
-export const isWithinTimeRange = (startTime: string, endTime: string): boolean => {
+export const isWithinTimeRange = (startTime: string, endTime: string, isAllDay?: boolean): boolean => {
+  if (isAllDay) return true;
+  
   const now = new Date();
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
   

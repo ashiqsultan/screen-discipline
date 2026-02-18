@@ -31,7 +31,10 @@ export function BlockedSitesList() {
                   <div className="site-info">
                     <span className="site-name">{site.url}</span>
                     <span className="site-time">
-                      {formatTimeDisplay(site.startTime)} - {formatTimeDisplay(site.endTime)}
+                      {site.isAllDay 
+                        ? 'All Day' 
+                        : `${formatTimeDisplay(site.startTime)} - ${formatTimeDisplay(site.endTime)}`
+                      }
                     </span>
                     <span className="site-days">
                       {formatDaysDisplay(site.blockedDays)}
