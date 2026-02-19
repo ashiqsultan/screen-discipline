@@ -11,7 +11,7 @@
     "title": "modify  DayPicker",
     "description": "in the DayPicker.tsx I want the days to show just with one letter example 'S' for sunday 'M' for monday its okay to have T for tuesdaya and thursday dont worrry, But I want it to be simple with single char in a single row",
     "plan": "1. In utils/storage.ts, change DAYS_OF_WEEK labels to single characters: 'S', 'M', 'T', 'W', 'T', 'F', 'S'\n2. In DayPicker.tsx, update CSS class 'day-pills-container' to use flex-nowrap to keep all days in a single row\n3. In DayPicker.css, remove flex-wrap: wrap and ensure container fits all 7 single-char buttons in one row\n4. Adjust .day-pill min-width to be smaller (e.g., 28px) for single characters",
-    "isDone": false
+    "isDone": true
   },
   {
     "id": 2,

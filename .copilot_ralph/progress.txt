@@ -1,0 +1,5 @@
+
+---
+[2026-02-19T06:46:39.322Z]
+[0] Fix range slider
+Fixed the TimeRangeSlider component to properly highlight only the selected range. Changed line 99 from using a solid color 'var(--slider-range-bg)' to using the pre-calculated trackBackground gradient variable. The gradient logic (lines 70-82) was already computing start/end percentages and building a linear-gradient that highlights the selected range while showing a different color for unselected portions. The fix simply connected this gradient to the track div's style prop.
