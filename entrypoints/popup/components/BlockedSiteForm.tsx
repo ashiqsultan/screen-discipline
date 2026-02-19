@@ -12,10 +12,12 @@ export function BlockedSiteForm() {
     endTime,
     error,
     isAllDay,
+    isEveryDay,
     setInputUrl,
     setStartTime,
     setEndTime,
     setIsAllDay,
+    setIsEveryDay,
     handleAddNew,
     handleCancelEdit,
     handleAddOrUpdateSite,
@@ -59,14 +61,26 @@ export function BlockedSiteForm() {
           <span>Block all day</span>
         </label>
       </div>
-      <TimeRangeSlider
-        startTime={startTime}
-        endTime={endTime}
-        onStartTimeChange={setStartTime}
-        onEndTimeChange={setEndTime}
-        disabled={isAllDay}
-      />
-      <DayPicker />
+      {!isAllDay && (
+        <TimeRangeSlider
+          startTime={startTime}
+          endTime={endTime}
+          onStartTimeChange={setStartTime}
+          onEndTimeChange={setEndTime}
+          disabled={isAllDay}
+        />
+      )}
+      <div className="all-day-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            checked={isEveryDay}
+            onChange={(e) => setIsEveryDay(e.target.checked)}
+          />
+          <span>Every day</span>
+        </label>
+      </div>
+      {!isEveryDay && <DayPicker />}
       <div className="form-actions">
         <button onClick={handleAddOrUpdateSite} className="add-btn">
           {editingUrl ? 'Update Site' : 'Add Site'}

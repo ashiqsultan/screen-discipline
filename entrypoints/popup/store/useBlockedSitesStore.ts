@@ -22,6 +22,7 @@ interface BlockedSitesState {
   showDaysDropdown: boolean;
   error: string;
   isAllDay: boolean;
+  isEveryDay: boolean;
   
   // UI state
   messageSaved: boolean;
@@ -41,6 +42,7 @@ interface BlockedSitesState {
   setShowDaysDropdown: (show: boolean) => void;
   setError: (error: string) => void;
   setIsAllDay: (isAllDay: boolean) => void;
+  setIsEveryDay: (isEveryDay: boolean) => void;
   
   // Actions - UI
   setShowForm: (show: boolean) => void;
@@ -83,7 +85,8 @@ export const useBlockedSitesStore = create<BlockedSitesState>((set, get) => ({
   messageSaved: false,
   showDisciplineMessage: false,
   showBlockedSites: false,
-  isAllDay: false,
+  isAllDay: true,
+  isEveryDay: true,
   
   // Data setters
   setBlockedSites: (sites) => set({ blockedSites: sites }),
@@ -102,6 +105,13 @@ export const useBlockedSitesStore = create<BlockedSitesState>((set, get) => ({
   setShowDaysDropdown: (show) => set({ showDaysDropdown: show }),
   setError: (error) => set({ error }),
   setIsAllDay: (isAllDay) => set({ isAllDay }),
+  setIsEveryDay: (isEveryDay) => {
+    if (isEveryDay) {
+      set({ isEveryDay, selectedDays: ALL_DAYS });
+    } else {
+      set({ isEveryDay });
+    }
+  },
   
   // UI setters
   setShowForm: (show) => set({ showForm: show }),
@@ -118,7 +128,8 @@ export const useBlockedSitesStore = create<BlockedSitesState>((set, get) => ({
     showForm: false,
     editingUrl: null,
     showDaysDropdown: false,
-    isAllDay: false,
+    isAllDay: true,
+    isEveryDay: true,
   }),
   
   handleAddNew: () => {
@@ -135,6 +146,7 @@ export const useBlockedSitesStore = create<BlockedSitesState>((set, get) => ({
     showForm: true,
     error: '',
     isAllDay: site.isAllDay || false,
+    isEveryDay: site.blockedDays.length === 7,
   }),
   
   handleCancelEdit: () => get().resetForm(),

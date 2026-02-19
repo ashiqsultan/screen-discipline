@@ -18,6 +18,6 @@
     "title": "Everyday and Allday by default",
     "description": "When adding a site the Every day and all day should be default selected, when the user add a new site this should be checked by default and only when they uncheck the every day show the days picker untill then hide it also Only when \"Block All Day\" is unchecked only then show the time range slider. Idea is to make the form minimalistic and only show details when user unchecks",
     "plan": "1. In useBlockedSitesStore.ts, change initial state isAllDay from false to true (line 86)\n2. Add new state 'isEveryDay: boolean' with initial value true\n3. Add setIsEveryDay action and update resetForm to set isEveryDay: true, isAllDay: true\n4. In BlockedSiteForm.tsx, add 'Every day' checkbox above DayPicker\n5. Conditionally render DayPicker only when isEveryDay is false\n6. Conditionally render TimeRangeSlider only when isAllDay is false\n7. When isEveryDay is checked, set selectedDays to ALL_DAYS automatically",
-    "isDone": false
+    "isDone": true
   }
 ]
