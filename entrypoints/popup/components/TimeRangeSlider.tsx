@@ -9,28 +9,31 @@ interface TimeRangeSliderProps {
   disabled?: boolean;
 }
 
-// 1440 slots: 00:00, 00:01, 00:02, ..., 23:59
+// 288 slots: 00:00, 00:05, 00:10, ..., 23:55 (5-minute increments)
 const MIN_SLOT = 0;
-const MAX_SLOT = 1439; // 23 * 60 + 59
+const MAX_SLOT = 287; // 288 slots total (24 hours * 12 five-minute intervals)
 
-/** Convert a slider slot (0–1439) to "HH:MM" 24-hour string */
+/** Convert a slider slot (0–287) to "HH:MM" 24-hour string */
 const slotToTimeString = (slot: number): string => {
-  const hours = Math.floor(slot / 60);
-  const minutes = slot % 60;
+  const totalMinutes = slot * 5;
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
 };
 
 /** Convert "HH:MM" string to the corresponding slider slot */
 const timeStringToSlot = (time: string): number => {
   const [h, m] = time.split(':').map(Number);
-  const slot = h * 60 + m;
+  const totalMinutes = h * 60 + m;
+  const slot = Math.round(totalMinutes / 5);
   return Math.min(Math.max(slot, MIN_SLOT), MAX_SLOT);
 };
 
 /** Format a slot to a human-readable 12-hour label */
 const slotToDisplayLabel = (slot: number): string => {
-  const hours24 = Math.floor(slot / 60);
-  const minutes = slot % 60;
+  const totalMinutes = slot * 5;
+  const hours24 = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
   const amPm = hours24 < 12 ? 'AM' : 'PM';
   const hours12 = hours24 === 0 ? 12 : hours24 > 12 ? hours24 - 12 : hours24;
   return `${hours12}:${minutes.toString().padStart(2, '0')} ${amPm}`;
@@ -128,7 +131,7 @@ export function TimeRangeSlider({
 
       <div className="time-range-slider__bounds">
         <span>12:00 AM</span>
-        <span>11:59 PM</span>
+        <span>11:55 PM</span>
       </div>
     </div>
   );

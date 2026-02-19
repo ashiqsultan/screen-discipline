@@ -18,3 +18,8 @@ Modified the DayPicker component to display days with single-character labels in
    - Reduced `.day-pill` min-width from `40px` to `28px` to fit single characters
 
 Build verified successfully with no errors.
+
+---
+[2026-02-19T06:49:04.706Z]
+[2] Everyday and Allday by default
+Implemented minimalistic form defaults for the blocked sites form. Changed initial state to have both isAllDay and isEveryDay set to true by default. Added new isEveryDay state to the Zustand store with a setter that automatically sets selectedDays to ALL_DAYS when checked. Updated the BlockedSiteForm component to conditionally render TimeRangeSlider only when isAllDay is false, and DayPicker only when isEveryDay is false. When editing an existing site, isEveryDay is determined by checking if blockedDays contains all 7 days.

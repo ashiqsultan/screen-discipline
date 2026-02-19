@@ -39,11 +39,10 @@ export function BlockedSiteForm() {
 
   return (
     <div className="add-site-form">
-      <p>{editingUrl ? 'Edit Website' : 'Block a Website'}</p>
       <div className="input-group">
         <input
           type="text"
-          placeholder="Enter website URL (e.g., example.com)"
+          placeholder="Enter website (e.g., example.com)"
           value={inputUrl}
           onChange={(e) => setInputUrl(e.target.value)}
           onKeyDown={handleKeyDown}

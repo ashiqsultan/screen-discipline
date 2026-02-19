@@ -37,7 +37,7 @@ function App() {
 
   return (
     <div className="container">
-      <p className='brand-name'>Screen Time Discipline</p>
+      <p className='brand-name'>Screen Discipline</p>
       <BlockedSiteForm />
       <DisciplineMessageForm />
       <BlockedSitesList />
