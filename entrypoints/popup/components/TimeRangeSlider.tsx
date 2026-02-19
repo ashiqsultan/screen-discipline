@@ -96,7 +96,7 @@ export function TimeRangeSlider({
         {/* Shared background track */}
         <div
           className="time-range-slider__track"
-          style={{ background: disabled ? undefined : 'var(--slider-range-bg)' }}
+          style={{ background: disabled ? undefined : trackBackground }}
         />
 
         {/* Start thumb */}

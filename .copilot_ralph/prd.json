@@ -1,44 +1,23 @@
 [
   {
-    "id": 3,
-    "title": "Add time for each blocked page",
-    "description": "For each webpage, add a new field called time . Follow the users browser time Now we need to block the webpage only when the user tries to visit that blockage in that particular time range . Which means this field should accept a time range example 9 AM to 9 PM So we should get to time input Make sure we show a drop down to let the user pick time So the drop will show for example 30 minutes breaking of time",
-    "plan": "",
+    "id": 0,
+    "title": "Fix range slider",
+    "description": "In the TimeRangeSlider.tsx the color is applied for the entire slider, rather I want it only for the range selected while the unselected part should be in a different color",
+    "plan": "1. In TimeRangeSlider.tsx, apply the computed trackBackground variable to the .time-range-slider__track div's style prop\n2. Change line 99 from using solid 'var(--slider-range-bg)' to using the trackBackground gradient\n3. The gradient logic already exists (lines 70-82) calculating startPct/endPct for range highlighting\n4. Update style to: style={{ background: disabled ? undefined : trackBackground }}",
     "isDone": true
   },
   {
-    "id": 4,
-    "title": "Add days",
-    "description": "The user should be able to pick the days of the week in which their website should be blocked. Show a small drop-down to pick the day of the week Make this as multi select so that users can select multiple days",
-    "plan": "",
-    "isDone": true
+    "id": 1,
+    "title": "modify  DayPicker",
+    "description": "in the DayPicker.tsx I want the days to show just with one letter example 'S' for sunday 'M' for monday its okay to have T for tuesdaya and thursday dont worrry, But I want it to be simple with single char in a single row",
+    "plan": "1. In utils/storage.ts, change DAYS_OF_WEEK labels to single characters: 'S', 'M', 'T', 'W', 'T', 'F', 'S'\n2. In DayPicker.tsx, update CSS class 'day-pills-container' to use flex-nowrap to keep all days in a single row\n3. In DayPicker.css, remove flex-wrap: wrap and ensure container fits all 7 single-char buttons in one row\n4. Adjust .day-pill min-width to be smaller (e.g., 28px) for single characters",
+    "isDone": false
   },
   {
-    "id": 5,
-    "title": "The input values are not displaying",
-    "description": "In the form to input the time and date, I am able to see the drop-down vent, clicked and able to pick the value and the value is getting saved But the problem is that I am not able to see the selected value in the field\tI think there is some error with the displaying them. I think there is some issue with dark mode. Remove dark mode completely",
-    "plan": "1. Identify root cause: style.css sets dark mode with white text globally, while App.css sets white backgrounds\n2. Add explicit color property to .time-dropdown selector in App.css (color: #333)\n3. Add color property to .days-dropdown-btn selector in App.css (color: #333)\n4. Optionally add 'select' and 'option' global selectors in App.css with color: #333 for consistency\n5. Test by opening extension popup and verifying selected values display correctly in dropdowns",
-    "isDone": true
-  },
-  {
-    "id": 6,
-    "title": "Make blocked sites editable",
-    "description": "Right now, the list of blocked websites are shown at the bottom , And the blocked websites can be removed with the X button, but I also wanted to show edit button so that the blocked website opens in the form and user will be able to edit them. Make the necessary changes to the form to make it as a new or edit mode. My plan is that do not show the form at the opening of the plug-in rather show a button to open new form. For example, button name add new site only when that button is clicked you need to show the form and below that show the list of website websites, which is blocked and when the edit button is clicked, open the edit form.\u001b[C",
-    "plan": "",
-    "isDone": true
-  },
-  {
-    "id": 7,
-    "title": "Make the app.tsx into different component",
-    "description": "the @popup/app.tsx file is too large, I want to break it into smaller componenets, just move the compoenents and also move the styles respectively. I have installed zustand for state management, so you can use that for state management and dont do prop drilling.",
-    "plan": "1. Create components/ directory with BlockedSiteForm.tsx, BlockedSitesList.tsx, DisciplineMessageForm.tsx components\n2. Create store/ directory with useBlockedSitesStore.ts using zustand for blockedSites, showForm, editingUrl, form fields state\n3. Move form logic to BlockedSiteForm component, list logic to BlockedSitesList, message logic to DisciplineMessageForm\n4. Extract CSS to respective component files (BlockedSiteForm.css, BlockedSitesList.css, DisciplineMessageForm.css)\n5. Refactor App.tsx to orchestrate components and initialize store\n6. Use store hooks in components instead of props",
-    "isDone": true
-  },
-  {
-    "id": 8,
-    "title": "Uodate the day picker dropdown",
-    "description": "make it mmore mordern, Try to add pill like UI and make them to display in flex row with wrap, remember it should be accessible that is similar to checking and unchecking via spacebar we should be able to tab and space to select a day. Also , make every day as default selection.",
-    "plan": "1. Create DayPicker.tsx component in components/ with pill-based UI\n2. Replace checkbox dropdown with flex-wrap container of pill buttons\n3. Style pills with border-radius, toggle background/border colors on selection\n4. Make pills keyboard accessible with role='button', tabIndex, onKeyDown for Space/Enter\n5. Set selectedDays default to ALL_DAYS in store initialization\n6. Add visual indicators for selected state (filled background vs outline)\n7. Create DayPicker.css with pill styles matching Trello theme",
-    "isDone": true
+    "id": 2,
+    "title": "Everyday and Allday by default",
+    "description": "When adding a site the Every day and all day should be default selected, when the user add a new site this should be checked by default and only when they uncheck the every day show the days picker untill then hide it also Only when \"Block All Day\" is unchecked only then show the time range slider. Idea is to make the form minimalistic and only show details when user unchecks",
+    "plan": "1. In useBlockedSitesStore.ts, change initial state isAllDay from false to true (line 86)\n2. Add new state 'isEveryDay: boolean' with initial value true\n3. Add setIsEveryDay action and update resetForm to set isEveryDay: true, isAllDay: true\n4. In BlockedSiteForm.tsx, add 'Every day' checkbox above DayPicker\n5. Conditionally render DayPicker only when isEveryDay is false\n6. Conditionally render TimeRangeSlider only when isAllDay is false\n7. When isEveryDay is checked, set selectedDays to ALL_DAYS automatically",
+    "isDone": false
   }
 ]
